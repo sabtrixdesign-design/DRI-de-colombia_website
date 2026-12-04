@@ -12,8 +12,29 @@
 body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;color:#1d2b3a}
 a{color:#0d3b66;text-decoration:none}a:hover{color:#d71920}
 h1,h2,h3{font-family:'Nunito',sans-serif}
-.hero-fade{background:linear-gradient(90deg,rgba(244,247,251,0.97) 0%,rgba(244,247,251,0.9) 40%,rgba(244,247,251,0) 66%)}
-@media (max-width:760px){.hero-fade{background:rgba(244,247,251,0.9)}}
+.hero{position:relative;overflow:hidden;background:#f4f7fb}
+.hero-slides{display:grid}
+.hero-slide{grid-area:1/1;position:relative;min-height:560px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.hero-slide.is-active{opacity:1;visibility:visible}
+.hero-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% center}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,247,251,0.97) 0%,rgba(244,247,251,0.9) 40%,rgba(244,247,251,0) 66%)}
+.hero-content{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:72px 24px 150px;box-sizing:border-box}
+.hero-content>*{max-width:560px}
+.hero-eyebrow{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1e6fb5}
+.hero-title{margin:0 0 18px;font-size:clamp(36px,4.6vw,60px);line-height:1.02;font-weight:900;color:#0d3b66}
+.hero-text{margin:0 0 28px;font-size:18px;line-height:1.55}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn-red{display:inline-flex;align-items:center;gap:8px;background:#d71920;color:#fff!important;font-weight:700;padding:14px 26px;border-radius:999px}
+.btn-outline{display:inline-flex;align-items:center;border:2px solid #0d3b66;background:#fff;color:#0d3b66;font-weight:700;padding:12px 26px;border-radius:999px}
+.hero-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;max-width:1200px;margin:0 auto;padding:0 24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:16px 40px;font-size:15px;font-weight:700;color:#0d3b66}
+.hero-trust>div{display:flex;align-items:center;gap:10px}
+.hero-nav{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:999px}
+.hero-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #dfe6ee;background:#fff;color:#0d3b66;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hero-dot{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid #0d3b66;background:transparent;cursor:pointer}
+.hero-dot.is-active{background:#d71920;border-color:#d71920}
+@media (max-width:760px){.hero-bubble{display:none}.hero-fade{background:rgba(244,247,251,0.9)}.hero-content{padding:48px 20px 230px}.hero-bottom{padding-bottom:20px}}
+@media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 .cta-bg{background:linear-gradient(rgba(13,59,102,0.9),rgba(13,59,102,0.9)),url(img/caja.jpg) center/cover}
 </style>
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
@@ -41,28 +62,53 @@ Cotizar por WhatsApp</a>
 </div>
 </header>
 
-<!-- BLOQUE 1 · HERO PRINCIPAL CON VIDEO -->
-<section id="inicio" style="position: relative; overflow: hidden; min-height: 600px; background: #f4f7fb;">
-<video autoplay muted loop playsinline poster="img/hero.jpg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% center;"><source src="img/hero.mp4" type="video/mp4"></video>
-<div class="hero-fade" aria-hidden="true" style="position: absolute; inset: 0;"></div>
-<div aria-hidden="true" style="position: absolute; left: -14px; top: 30px; width: 34px; height: 34px; border-radius: 50%; background: #1e6fb5;"></div>
-<div aria-hidden="true" style="position: absolute; left: 22px; top: 80px; width: 44px; height: 44px; border-radius: 50%; background: #d71920;"></div>
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px; box-sizing: border-box;">
-<div style="max-width: 560px;">
-<p style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #1e6fb5;">Desde 2008 en Medellín</p>
-<h1 style="margin: 0 0 18px; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; font-weight: 900; color: #0d3b66;">Repuestos para refrigeración y aire acondicionado</h1>
-<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.55;">¿Buscas un compresor para un cuarto frío o un repuesto para tu próxima instalación? En DRI te ayudamos a identificar la pieza que necesitas y a cotizarla a un precio justo.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px;">
-<a href="https://wa.me/57XXXXXXXXXX" style="display: inline-flex; align-items: center; gap: 8px; background: #d71920; color: #ffffff; font-weight: 700; padding: 14px 26px; border-radius: 999px;">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path></svg>
-Cotizar por WhatsApp</a>
-<a href="#contacto" style="display: inline-flex; align-items: center; border: 2px solid #0d3b66; background: #ffffff; color: #0d3b66; font-weight: 700; padding: 12px 26px; border-radius: 999px;">Enviar una solicitud</a>
+<!-- BLOQUE 1 · HERO SLIDER CON VIDEOS -->
+<section id="inicio" class="hero" aria-roledescription="carrusel" aria-label="Destacados de DRI">
+<div class="hero-slides">
+
+<div class="hero-slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 2">
+<video muted loop playsinline preload="auto" poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+<div class="hero-fade" aria-hidden="true"></div>
+<div class="hero-content">
+<p class="hero-eyebrow">Desde 2008 en Medellín</p>
+<h1 class="hero-title">Repuestos para refrigeración y aire acondicionado</h1>
+<p class="hero-text">¿Buscas un compresor para un cuarto frío o un repuesto para tu próxima instalación? En DRI te ayudamos a identificar la pieza que necesitas y a cotizarla a un precio justo.</p>
+<div class="hero-btns">
+<a href="https://wa.me/57XXXXXXXXXX" class="btn-red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path></svg>Cotizar por WhatsApp</a>
+<a href="#contacto" class="btn-outline">Enviar una solicitud</a>
 </div>
 </div>
-<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 16px 40px; font-size: 15px; font-weight: 700; color: #0d3b66;">
-<div style="display: flex; align-items: center; gap: 10px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fb5" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Desde 2008<br>en Medellín</div>
-<div style="display: flex; align-items: center; gap: 10px;"><svg width="30" height="28" viewBox="0 0 26 24" fill="none" stroke="#1e6fb5" stroke-width="1.8" aria-hidden="true"><path d="M2 6h13v10H2zM15 9h5l4 4v3h-9z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle></svg>Entrega directa en<br>el Valle de Aburrá</div>
-<div style="display: flex; align-items: center; gap: 10px;"><svg width="26" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fb5" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Despachos a<br>nivel nacional</div>
+</div>
+
+<div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 2" aria-hidden="true">
+<video muted loop playsinline preload="none" poster="img/bodega-van.jpg" aria-hidden="true"><source src="img/hero-2.mp4" type="video/mp4"></video>
+<div class="hero-fade" aria-hidden="true"></div>
+<div class="hero-content">
+<p class="hero-eyebrow">Despachos a todo el país</p>
+<h2 class="hero-title">Entregamos en el Valle de Aburrá y en toda Colombia</h2>
+<p class="hero-text">Hacemos entregas con flota propia en el Valle de Aburrá y enviamos pedidos al resto del país por transportadora.</p>
+<div class="hero-btns">
+<a href="https://wa.me/57XXXXXXXXXX" class="btn-red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path></svg>Cotizar por WhatsApp</a>
+<a href="#nosotros" class="btn-outline">Conoce a DRI</a>
+</div>
+</div>
+</div>
+
+</div>
+<div class="hero-bubble" aria-hidden="true" style="position: absolute; left: -14px; top: 30px; width: 34px; height: 34px; border-radius: 50%; background: #1e6fb5; z-index: 2;"></div>
+<div class="hero-bubble" aria-hidden="true" style="position: absolute; left: 22px; top: 80px; width: 44px; height: 44px; border-radius: 50%; background: #d71920; z-index: 2;"></div>
+
+<div class="hero-bottom">
+<div class="hero-trust">
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fb5" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Desde 2008<br>en Medellín</div>
+<div><svg width="30" height="28" viewBox="0 0 26 24" fill="none" stroke="#1e6fb5" stroke-width="1.8" aria-hidden="true"><path d="M2 6h13v10H2zM15 9h5l4 4v3h-9z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="19" cy="18" r="2"></circle></svg>Entrega directa en<br>el Valle de Aburrá</div>
+<div><svg width="26" height="28" viewBox="0 0 24 24" fill="none" stroke="#1e6fb5" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Despachos a<br>nivel nacional</div>
+</div>
+<div class="hero-nav">
+<button type="button" class="hero-arrow" id="hero-prev" aria-label="Diapositiva anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="hero-dot is-active" aria-label="Ir a la diapositiva 1"></button>
+<button type="button" class="hero-dot" aria-label="Ir a la diapositiva 2"></button>
+<button type="button" class="hero-arrow" id="hero-next" aria-label="Diapositiva siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
 </div>
 </section>
@@ -234,6 +280,33 @@ Hablar con un asesor</a>
   document.getElementById('rev-prev').onclick=function(){start=(start-1+reviews.length)%reviews.length;render();};
   document.getElementById('rev-next').onclick=function(){start=(start+1)%reviews.length;render();};
   render();
+})();
+</script>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.hero-slide'));
+  var dots=[].slice.call(document.querySelectorAll('.hero-dot'));
+  var cur=0, timer=null, DELAY=8000, hero=document.querySelector('.hero');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach(function(s,k){
+      var on=k===cur, v=s.querySelector('video');
+      s.classList.toggle('is-active',on);
+      s.setAttribute('aria-hidden',on?'false':'true');
+      if(on){ if(v.preload==='none'){v.preload='auto';v.load();} if(!reduce){var p=v.play(); if(p&&p.catch)p.catch(function(){});} }
+      else { v.pause(); }
+    });
+    dots.forEach(function(d,k){d.classList.toggle('is-active',k===cur);d.setAttribute('aria-current',k===cur?'true':'false');});
+  }
+  function start(){stop(); if(!reduce) timer=setInterval(function(){show(cur+1);},DELAY);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  document.getElementById('hero-prev').onclick=function(){show(cur-1);start();};
+  document.getElementById('hero-next').onclick=function(){show(cur+1);start();};
+  dots.forEach(function(d,k){d.onclick=function(){show(k);start();};});
+  hero.addEventListener('mouseenter',stop); hero.addEventListener('mouseleave',start);
+  hero.addEventListener('focusin',stop); hero.addEventListener('focusout',start);
+  show(0); start();
 })();
 </script>
 </body>

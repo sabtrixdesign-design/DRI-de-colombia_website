@@ -32,6 +32,10 @@ h1,h2,h3{font-family:'Nunito',sans-serif}
 .hero-nav{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:999px}
 .hero-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #dfe6ee;background:#fff;color:#0d3b66;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .hero-dot{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid #0d3b66;background:transparent;cursor:pointer}
+.brand-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.brand-track::-webkit-scrollbar{display:none}
+.brand-card{flex:0 0 calc(50% - 7px);scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;border:1px solid #dfe6ee;border-radius:14px;padding:14px;background:#fff}
+.brand-nav{display:flex;justify-content:center;gap:10px;margin-top:12px}
 .hero-dot.is-active{background:#d71920;border-color:#d71920}
 @media (max-width:760px){.hero-bubble{display:none}.hero-fade{background:rgba(244,247,251,0.9)}.hero-content{padding:48px 20px 230px}.hero-bottom{padding-bottom:20px}}
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
@@ -135,34 +139,34 @@ Cotizar por WhatsApp</a>
 <p style="margin: 0 0 4px; font-size: 14px; line-height: 1.5;">Consulta por las marcas que manejamos y cuéntanos qué equipo, herramienta o repuesto necesitas cotizar.</p>
 </div>
 <h3 style="margin: 4px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1e6fb5;">Marcas aliadas de DRI</h3>
-<div style="display: flex; flex-wrap: wrap; gap: 14px;">
-
-<div style="flex: 1 1 165px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #dfe6ee; border-radius: 14px; padding: 14px;">
+<div class="brand-wrap">
+<div class="brand-track" id="brand-track" tabindex="0" aria-label="Marcas aliadas">
+<div class="brand-card">
 <div style="height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-navac.jpg" alt="NAVAC" style="max-width: 100%; max-height: 60px; object-fit: contain;"></div>
 <p style="margin: 0; font-size: 13px; line-height: 1.45; flex: 1;">Bombas de vacío, manómetros y herramientas para instalación y servicio.</p>
 <a href="https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20producto%20NAVAC" style="align-self: flex-start; background: #d71920; color: #ffffff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;">Cotizar NAVAC</a>
 </div>
-
-<div style="flex: 1 1 165px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #dfe6ee; border-radius: 14px; padding: 14px;">
+<div class="brand-card">
 <div style="height: 60px; display: flex; align-items: center; justify-content: center; overflow: hidden;"><img src="img/logo-value.png" alt="VALUE" style="max-width: 100%; height: 100px; object-fit: contain;"></div>
 <p style="margin: 0; font-size: 13px; line-height: 1.45; flex: 1;">Herramientas de vacío, medición y recuperación para refrigeración y aire acondicionado.</p>
 <a href="https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20producto%20VALUE" style="align-self: flex-start; background: #d71920; color: #ffffff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;">Cotizar VALUE</a>
 </div>
-
-<div style="flex: 1 1 165px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #dfe6ee; border-radius: 14px; padding: 14px;">
+<div class="brand-card">
 <div style="height: 60px; display: flex; align-items: center; justify-content: center; border: 2px dashed #8fa9c6; border-radius: 10px; color: #2f4d6e; font-weight: 700; font-size: 13px;">LOGO MIST</div>
 <p style="margin: 0; font-size: 13px; line-height: 1.45; flex: 1;">Compresores, motores, ventiladores, válvulas y componentes eléctricos para refrigeración.</p>
 <a href="https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20producto%20MIST" style="align-self: flex-start; background: #d71920; color: #ffffff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;">Cotizar MIST</a>
 </div>
-
-<div style="flex: 1 1 165px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #dfe6ee; border-radius: 14px; padding: 14px;">
-<div style="height: 60px; display: flex; align-items: center; justify-content: center; border: 2px dashed #8fa9c6; border-radius: 10px; color: #2f4d6e; font-weight: 700; font-size: 13px;">LOGO MASCOTOP</div>
+<div class="brand-card">
+<div style="height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-mascotop.png" alt="MASCOTOP" style="max-width: 100%; max-height: 60px; object-fit: contain;"></div>
 <p style="margin: 0; font-size: 13px; line-height: 1.45; flex: 1;">Compresores, capacitores y otros componentes eléctricos para refrigeración y aire acondicionado.</p>
 <a href="https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20producto%20MASCOTOP" style="align-self: flex-start; background: #d71920; color: #ffffff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;">Cotizar MASCOTOP</a>
 </div>
-
 </div>
-
+<div class="brand-nav">
+<button type="button" class="hero-arrow" id="brand-prev" aria-label="Marcas anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="hero-arrow" id="brand-next" aria-label="Marcas siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
 <div style="border-top: 1px solid #dfe6ee; padding-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
 <div style="font-size: 13px; color: #0d3b66; font-weight: 700;">Otras marcas destacadas: <span style="font-weight: 600; color: #2f4d6e;">Midea · Bitzer · Embraco · Tecumseh</span></div>
 <a href="#marcas" style="font-size: 14px; font-weight: 700; color: #0d3b66;">Ver todas las marcas →</a>
@@ -344,6 +348,14 @@ Hablar con un asesor</a>
   hero.addEventListener('mouseenter',stop); hero.addEventListener('mouseleave',start);
   hero.addEventListener('focusin',stop); hero.addEventListener('focusout',start);
   show(0); start();
+})();
+</script>
+<script>
+(function(){
+  var t=document.getElementById('brand-track');
+  function step(dir){var c=t.querySelector('.brand-card'); var w=c?c.getBoundingClientRect().width+14:200; t.scrollBy({left:dir*w,behavior:'smooth'});}
+  document.getElementById('brand-prev').onclick=function(){step(-1);};
+  document.getElementById('brand-next').onclick=function(){step(1);};
 })();
 </script>
 </body>

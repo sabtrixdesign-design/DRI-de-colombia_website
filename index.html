@@ -18,7 +18,7 @@ h1,h2,h3{font-family:'Nunito',sans-serif}
 .hero-slide.is-active{opacity:1;visibility:visible}
 .hero-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% center}
 .hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,247,251,0.97) 0%,rgba(244,247,251,0.9) 40%,rgba(244,247,251,0) 66%)}
-.hero-content{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:72px 24px 150px;box-sizing:border-box}
+.hero-content{position:relative;z-index:1;margin:0;padding:72px 24px 150px clamp(24px,4.5vw,72px);box-sizing:border-box}
 .hero-content>*{max-width:560px}
 .hero-eyebrow{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1e6fb5}
 .hero-title{margin:0 0 18px;font-size:clamp(36px,4.6vw,60px);line-height:1.02;font-weight:900;color:#0d3b66}
@@ -26,7 +26,7 @@ h1,h2,h3{font-family:'Nunito',sans-serif}
 .hero-btns{display:flex;flex-wrap:wrap;gap:14px}
 .btn-red{display:inline-flex;align-items:center;gap:8px;background:#d71920;color:#fff!important;font-weight:700;padding:14px 26px;border-radius:999px}
 .btn-outline{display:inline-flex;align-items:center;border:2px solid #0d3b66;background:#fff;color:#0d3b66;font-weight:700;padding:12px 26px;border-radius:999px}
-.hero-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;max-width:1200px;margin:0 auto;padding:0 24px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hero-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;margin:0;padding:0 100px 32px clamp(24px,4.5vw,72px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .hero-trust{display:flex;flex-wrap:wrap;gap:16px 40px;font-size:15px;font-weight:700;color:#0d3b66}
 .hero-trust>div{display:flex;align-items:center;gap:10px}
 .hero-nav{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:999px}
@@ -36,6 +36,15 @@ h1,h2,h3{font-family:'Nunito',sans-serif}
 .brand-track::-webkit-scrollbar{display:none}
 .brand-card{flex:0 0 calc(50% - 7px);scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;border:1px solid #dfe6ee;border-radius:14px;padding:14px;background:#fff}
 .brand-nav{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.nav-dd{position:relative}
+.nav-dd-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0 0 6px;font:inherit;font-weight:600;color:#1d2b3a;cursor:pointer}
+.nav-dd-btn:hover{color:#d71920}
+.nav-dd-menu{position:absolute;top:100%;left:-16px;z-index:20;min-width:220px;background:#fff;border:1px solid #dfe6ee;border-radius:14px;box-shadow:0 12px 30px rgba(13,59,102,.15);padding:10px;display:none;flex-direction:column}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:flex}
+.nav-dd-menu a{padding:8px 12px;border-radius:8px;color:#1d2b3a;font-weight:600}
+.nav-dd-menu a:hover{background:#f4f7fb;color:#d71920}
+.nav-dd-label{margin:8px 12px 4px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1e6fb5}
+.nav-dd-all{margin-top:6px;border-top:1px solid #dfe6ee;border-radius:0 0 8px 8px!important;color:#0d3b66!important;font-weight:900!important}
 .hero-dot.is-active{background:#d71920;border-color:#d71920}
 @media (max-width:760px){.hero-bubble{display:none}.hero-fade{background:rgba(244,247,251,0.9)}.hero-content{padding:48px 20px 230px}.hero-bottom{padding-bottom:20px}}
 @media (prefers-reduced-motion:reduce){.hero-slide{transition:none}}
@@ -56,7 +65,22 @@ h1,h2,h3{font-family:'Nunito',sans-serif}
 <a href="#inicio" style="color: #1d2b3a; border-bottom: 3px solid #d71920; padding-bottom: 6px;">Inicio</a>
 <a href="#cotizar" style="color: #1d2b3a; padding-bottom: 6px;">Refrigeración</a>
 <a href="#cotizar" style="color: #1d2b3a; padding-bottom: 6px;">Aire acondicionado</a>
-<a href="#marcas" style="color: #1d2b3a; padding-bottom: 6px;">Marcas</a>
+<div class="nav-dd">
+<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-marcas">Marcas <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="nav-dd-menu" id="dd-marcas">
+<p class="nav-dd-label">Marcas aliadas</p>
+<a href="#marcas">NAVAC</a>
+<a href="#marcas">VALUE</a>
+<a href="#marcas">MIST</a>
+<a href="#marcas">MASCOTOP</a>
+<p class="nav-dd-label">Otras marcas</p>
+<a href="#marcas">Midea</a>
+<a href="#marcas">Bitzer</a>
+<a href="#marcas">Embraco</a>
+<a href="#marcas">Tecumseh</a>
+<a href="#marcas" class="nav-dd-all">Ver todas las marcas →</a>
+</div>
+</div>
 <a href="#nosotros" style="color: #1d2b3a; padding-bottom: 6px;">Nosotros</a>
 <a href="#contacto" style="color: #1d2b3a; padding-bottom: 6px;">Contacto</a>
 </nav>
@@ -152,7 +176,7 @@ Cotizar por WhatsApp</a>
 <a href="https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20producto%20VALUE" style="align-self: flex-start; background: #d71920; color: #ffffff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;">Cotizar VALUE</a>
 </div>
 <div class="brand-card">
-<div style="height: 60px; display: flex; align-items: center; justify-content: center; border: 2px dashed #8fa9c6; border-radius: 10px; color: #2f4d6e; font-weight: 700; font-size: 13px;">LOGO MIST</div>
+<div style="height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-mist.png" alt="MIST" style="max-width: 100%; max-height: 60px; object-fit: contain;"></div>
 <p style="margin: 0; font-size: 13px; line-height: 1.45; flex: 1;">Compresores, motores, ventiladores, válvulas y componentes eléctricos para refrigeración.</p>
 <a href="https://wa.me/57XXXXXXXXXX?text=Hola%2C%20quiero%20cotizar%20un%20producto%20MIST" style="align-self: flex-start; background: #d71920; color: #ffffff; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;">Cotizar MIST</a>
 </div>
@@ -278,15 +302,35 @@ Cotizar por WhatsApp</a>
 
 <!-- FOOTER -->
 <footer style="background: #082a4a; color: #d6e2ef; font-size: 14px;">
-<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
-<img src="img/logo-dri.png" alt="DRI de Colombia S.A.S" style="height: 64px; width: auto; display: block; filter: brightness(0) invert(1);">
-<nav aria-label="Pie de página" style="display: flex; flex-wrap: wrap; gap: 20px;">
-<a href="#inicio" style="color: #ffffff;">Inicio</a><a href="#cotizar" style="color: #ffffff;">Refrigeración</a><a href="#cotizar" style="color: #ffffff;">Aire acondicionado</a><a href="#marcas" style="color: #ffffff;">Marcas</a><a href="#nosotros" style="color: #ffffff;">Nosotros</a><a href="#contacto" style="color: #ffffff;">Contacto</a>
-</nav>
-<div style="display: flex; flex-direction: column; gap: 6px;">
-<span>Tel./WhatsApp: [TELÉFONO] · gerenciacomercial@dricolombia.com · Medellín, Colombia</span>
-<span>Lun–Vie: 8:00 a. m. – 5:00 p. m. | Sáb: 8:15 a. m. – 12:15 p. m.</span>
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 36px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 56px;">
+
+<div style="flex: 2 1 320px; min-width: 0;">
+<img src="img/logo-dri.png" alt="DRI de Colombia S.A.S" style="height: 72px; width: auto; display: block; filter: brightness(0) invert(1); margin-bottom: 18px;">
+<p style="margin: 0; max-width: 400px; font-size: 14px; line-height: 1.65;">En DRI abastecemos a instaladores, técnicos y empresas. Si buscas un compresor para un cuarto frío, un equipo de aire acondicionado o un repuesto para tu próxima instalación, te ayudamos a elegir la opción adecuada y a cotizarla a un precio justo.</p>
 </div>
+
+<nav aria-label="Pie de página" style="flex: 1 1 160px;">
+<h3 style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #ffffff;">Menú</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+<li><a href="#inicio" style="color: #d6e2ef;">Inicio</a></li>
+<li><a href="#cotizar" style="color: #d6e2ef;">Refrigeración</a></li>
+<li><a href="#cotizar" style="color: #d6e2ef;">Aire acondicionado</a></li>
+<li><a href="#marcas" style="color: #d6e2ef;">Marcas</a></li>
+<li><a href="#nosotros" style="color: #d6e2ef;">Nosotros</a></li>
+<li><a href="#contacto" style="color: #d6e2ef;">Contacto</a></li>
+</ul>
+</nav>
+
+<div style="flex: 1.5 1 260px;">
+<h3 style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #ffffff;">Contacto</h3>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+<li style="display: flex; gap: 10px; align-items: flex-start;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px;"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><a href="mailto:gerenciacomercial@dricolombia.com" style="color: #d6e2ef; word-break: break-all;">gerenciacomercial@dricolombia.com</a></li>
+<li style="display: flex; gap: 10px; align-items: flex-start;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px;"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>Tel./WhatsApp: [TELÉFONO]</span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px;"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Medellín, Colombia</span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Lun–Vie: 8:00 a. m. – 5:00 p. m.<br>Sáb: 8:15 a. m. – 12:15 p. m.</span></li>
+</ul>
+</div>
+
 </div>
 <div style="border-top: 1px solid #1c4570; padding: 14px 24px; text-align: center; font-size: 13px;">© 2026 DRI de Colombia S.A.S. Todos los derechos reservados.</div>
 </footer>
@@ -351,6 +395,15 @@ Cotizar por WhatsApp</a>
   function step(dir){var c=t.querySelector('.brand-card'); var w=c?c.getBoundingClientRect().width+14:200; t.scrollBy({left:dir*w,behavior:'smooth'});}
   document.getElementById('brand-prev').onclick=function(){step(-1);};
   document.getElementById('brand-next').onclick=function(){step(1);};
+})();
+</script>
+<script>
+(function(){
+  var dd=document.querySelector('.nav-dd'), b=dd.querySelector('.nav-dd-btn');
+  b.onclick=function(e){e.stopPropagation();var o=dd.classList.toggle('open');b.setAttribute('aria-expanded',o);};
+  document.addEventListener('click',function(){dd.classList.remove('open');b.setAttribute('aria-expanded','false');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+  dd.querySelectorAll('.nav-dd-menu a').forEach(function(a){a.addEventListener('click',function(){dd.classList.remove('open');});});
 })();
 </script>
 </body>
